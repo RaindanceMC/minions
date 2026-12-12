@@ -46,9 +46,11 @@ public final class BodyService implements IMinionsService {
         this.tag = new NamespacedKey(MinionsPack.NAMESPACE, "minion");
     }
 
+    private volatile boolean bedrock = MinionsSettings.DEFAULTS.bedrock();
+
     @Override
     public void settings(MinionsSettings settings) {
-        // A body looks the same whatever the settings say.
+        bedrock = settings.bedrock();
     }
 
     public static Location location(World world, Spot spot, float yaw) {
@@ -61,6 +63,9 @@ public final class BodyService implements IMinionsService {
         Figure figure = Figure.spawn(plugin, location(world, minion.spot(), minion.yaw()),
                 MinionBody.model(minion.job(), minion.tier(), star), tag, minion.id().toString(),
                 MinionBody.WIDTH, MinionBody.HEIGHT);
+        if (bedrock) {
+            figure.forBedrock(MinionsPack.bedrockLooks());
+        }
         figure.play(MinionBody.IDLE);
         figures.put(minion.id(), figure);
         stars.put(minion.id(), star);

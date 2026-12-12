@@ -13,6 +13,12 @@ Part of [RaindanceMC](https://github.com/RaindanceMC); built on RainsCore and th
 
 `art/pack.py` writes one item model per bone and job into the module's pack (`rainsminions` namespace), with the joint at each model's centre. `MinionBody` holds the matching skeleton; `MinionsPackTest` checks every bone, star and badge ships.
 
+## Bedrock
+
+Geyser draws no display entities, so for Bedrock players Core's `Figure.forBedrock` adds one small invisible armor stand per bone. Only Bedrock players are sent them. Each stand wears its bone's look as a helmet and turns its head the way the bone turns. A carried harvest is held in a stand's hand. `art/pack.py` also writes the Bedrock pack (geometry plus attachable per look) and the Geyser mapping.
+
+On start the plugin writes both to `plugins/RainsMinions/bedrock/`. To set it up, copy `rainsminions.mcpack` into Geyser's `packs/` and `rainsminions.json` into its `custom_mappings/`. Geyser needs `enable-custom-content: true`, and only reads both files when it restarts. Without them, Bedrock players see the minion's hitbox and nothing else. The setting `bedrock` switches the stand-ins off.
+
 ## Build
 
 ```

@@ -1,0 +1,18 @@
+{
+ "resource_pack_name": "rainsminions",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "rainsminions:farmer_icon": {
+   "textures": "textures/rainsminions/icons/farmer"
+  },
+  "rainsminions:shepherd_icon": {
+   "textures": "textures/rainsminions/icons/shepherd"
+  },
+  "rainsminions:lumberjack_icon": {
+   "textures": "textures/rainsminions/icons/lumberjack"
+  },
+  "rainsminions:harvester_icon": {
+   "textures": "textures/rainsminions/icons/harvester"
+  }
+ }
+}

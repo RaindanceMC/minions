@@ -1,0 +1,469 @@
+{
+ "format_version": 2,
+ "items": {
+  "minecraft:paper": [
+   {
+    "type": "definition",
+    "model": "rainsminions:farmer_head",
+    "bedrock_identifier": "rainsminions:farmer_head",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:farmer_body",
+    "bedrock_identifier": "rainsminions:farmer_body",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:farmer_arm_r",
+    "bedrock_identifier": "rainsminions:farmer_arm_r",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:farmer_arm_l",
+    "bedrock_identifier": "rainsminions:farmer_arm_l",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:farmer_leg_r",
+    "bedrock_identifier": "rainsminions:farmer_leg_r",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:farmer_leg_l",
+    "bedrock_identifier": "rainsminions:farmer_leg_l",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:shepherd_head",
+    "bedrock_identifier": "rainsminions:shepherd_head",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:shepherd_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:shepherd_body",
+    "bedrock_identifier": "rainsminions:shepherd_body",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:shepherd_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:shepherd_arm_r",
+    "bedrock_identifier": "rainsminions:shepherd_arm_r",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:shepherd_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:shepherd_arm_l",
+    "bedrock_identifier": "rainsminions:shepherd_arm_l",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:shepherd_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:shepherd_leg_r",
+    "bedrock_identifier": "rainsminions:shepherd_leg_r",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:shepherd_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:shepherd_leg_l",
+    "bedrock_identifier": "rainsminions:shepherd_leg_l",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:shepherd_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:lumberjack_head",
+    "bedrock_identifier": "rainsminions:lumberjack_head",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:lumberjack_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:lumberjack_body",
+    "bedrock_identifier": "rainsminions:lumberjack_body",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:lumberjack_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:lumberjack_arm_r",
+    "bedrock_identifier": "rainsminions:lumberjack_arm_r",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:lumberjack_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:lumberjack_arm_l",
+    "bedrock_identifier": "rainsminions:lumberjack_arm_l",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:lumberjack_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:lumberjack_leg_r",
+    "bedrock_identifier": "rainsminions:lumberjack_leg_r",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:lumberjack_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:lumberjack_leg_l",
+    "bedrock_identifier": "rainsminions:lumberjack_leg_l",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:lumberjack_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:harvester_head",
+    "bedrock_identifier": "rainsminions:harvester_head",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:harvester_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:harvester_body",
+    "bedrock_identifier": "rainsminions:harvester_body",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:harvester_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:harvester_arm_r",
+    "bedrock_identifier": "rainsminions:harvester_arm_r",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:harvester_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:harvester_arm_l",
+    "bedrock_identifier": "rainsminions:harvester_arm_l",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:harvester_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:harvester_leg_r",
+    "bedrock_identifier": "rainsminions:harvester_leg_r",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:harvester_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:harvester_leg_l",
+    "bedrock_identifier": "rainsminions:harvester_leg_l",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:harvester_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:star_working",
+    "bedrock_identifier": "rainsminions:star_working",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:star_hungry",
+    "bedrock_identifier": "rainsminions:star_hungry",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:star_full",
+    "bedrock_identifier": "rainsminions:star_full",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:badge_common",
+    "bedrock_identifier": "rainsminions:badge_common",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:badge_uncommon",
+    "bedrock_identifier": "rainsminions:badge_uncommon",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:badge_rare",
+    "bedrock_identifier": "rainsminions:badge_rare",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:badge_epic",
+    "bedrock_identifier": "rainsminions:badge_epic",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:badge_legendary",
+    "bedrock_identifier": "rainsminions:badge_legendary",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   },
+   {
+    "type": "definition",
+    "model": "rainsminions:badge_mythic",
+    "bedrock_identifier": "rainsminions:badge_mythic",
+    "display_name": "Minion",
+    "bedrock_options": {
+     "icon": "rainsminions:farmer_icon"
+    },
+    "components": {
+     "minecraft:equippable": {
+      "slot": "head"
+     }
+    }
+   }
+  ]
+ }
+}

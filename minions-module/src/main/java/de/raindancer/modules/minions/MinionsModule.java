@@ -38,7 +38,7 @@ import java.util.List;
  */
 public final class MinionsModule implements FlexModule {
 
-    private static final ModuleInfo INFO = ModuleInfo.of("minions", "Minions", "0.3.0")
+    private static final ModuleInfo INFO = ModuleInfo.of("minions", "Minions", "0.4.0")
             .describedAs("Minions that farm real farms: crops, melons and cane, trees and animals")
             .by("Raindancer118");
 
@@ -99,6 +99,11 @@ public final class MinionsModule implements FlexModule {
         } catch (IOException unwritable) {
             log.warn("The minion looks could not be written out ({}); minions show as paper.",
                     unwritable.getMessage());
+        }
+        try {
+            MinionsPack.writeBedrock(context.plugin().getDataFolder().toPath().resolve("bedrock"));
+        } catch (IOException unwritable) {
+            log.warn("The minions' Bedrock pack could not be written out ({}).", unwritable.getMessage());
         }
 
         MinionsServices services = new MinionsServices(messages, context.chat().brand(), tend);

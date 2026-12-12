@@ -1,0 +1,29 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Rain's Minions",
+  "description": "Minions for Bedrock players: their looks on armor stands",
+  "uuid": "5f0b7a8e-3c41-4d2e-9a6f-1b8c2d7e4f30",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "a2c94e17-6b5d-4f08-8e3a-9d1f0c6b2a57",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}
