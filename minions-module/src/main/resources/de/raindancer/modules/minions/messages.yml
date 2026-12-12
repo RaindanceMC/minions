@@ -1,0 +1,23 @@
+# Rain's Minions: every line this module says. Offered as a floor; an owner's own wording wins.
+minions:
+
+  placed: "<green>Your <minion> <green>is at work. <gray>(<white><used></white> of <white><slots></white> slots)"
+  no-slot: "<yellow>All your <white><slots></white> minion slots are taken. Pick one up, or buy a slot in /minions."
+  not-yours: "<yellow>You can only place a minion where you may build."
+  taken: "<yellow>A minion already stands there."
+  no-room: "<yellow>There is no room for a minion there. It needs air or grass, and space above its head."
+  not-yours-to-open: "<gray>This minion belongs to <white><owner></white>."
+  no-permission: "<red>You cannot use minions here."
+  players-only: "<yellow>Only players have minions."
+
+  collected: "<green>Collected <white><count></white> items."
+  collected-nothing: "<gray>Nothing fit into your inventory."
+  upgraded: "<green>It is a <minion> <green>now."
+  top-tier: "<gray>This minion is already mythic."
+  picked-up: "<green>Picked up your <minion><green>."
+  pick-up-full: "<yellow>Make room in your inventory first: the minion still holds items."
+  bought: "<green>Bought a <minion><green>. Right click the top of a block to place it."
+  slot-bought: "<green>You have <white><slots></white> minion slots now."
+  slots-maxed: "<yellow>You already have all <white><slots></white> slots there are."
+  too-poor: "<yellow>That costs <white><price></white>, more than you have."
+  payment-failed: "<red>The payment of <white><price></white> did not go through. Nothing was bought."

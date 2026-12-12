@@ -1,0 +1,25 @@
+id: minions-admin
+title: Minions for staff
+summary: Opening anybody's minion, handing minions out, and the settings.
+icon: COMPARATOR
+category: Staff
+order: 41
+module: minions
+permission: rainsminions.admin
+aliases: [minions-staff]
+keywords: [give, tier, settings, slots, working]
+commands: [minions]
+related: [minions]
+sections:
+  - question: How do I hand out a minion?
+    title: Giving
+    text: |
+      {run:/give} with the minion's id: <white>/give Ada minions:farmer-common</white>. Every job comes in every tier, from common to mythic: <white>minions:lumberjack-epic</white>, <white>minions:shepherd-mythic</white>.
+  - question: Can I manage somebody else's minion?
+    title: Other players' minions
+    text: |
+      With rainsminions.admin, right clicking any minion opens it: collect, upgrade and pick up work as for its owner.
+  - question: What can be set?
+    title: Settings
+    text: |
+      Whether minions work at all, the slots everybody has, the most slots, the price of the first bought slot and how many animals a shepherd breeds up to. Switched off, minions stand still and do not make up the time afterwards.

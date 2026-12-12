@@ -1,0 +1,45 @@
+id: minions
+title: Minions
+summary: Small helpers that farm your real farms, bought and upgraded with Drachma.
+intro: |
+  A minion stands beside your farm and works it: it harvests and replants crops, cuts melons and cane, fells trees or tends animals. What it gathers goes into the chest beside it, or into its own storage.
+icon: WHEAT
+category: Economy
+order: 40
+module: minions
+aliases: [minion, helper, helpers, autofarm]
+keywords: [farm, farmer, harvester, lumberjack, shepherd, crops, melon, pumpkin, sugar cane, bamboo, cactus, trees, sheep, wool, eggs, upgrade, tier, slot]
+commands: [minions]
+related: [minions-admin]
+sections:
+  - question: How do I get a minion?
+    title: Buying one
+    text: |
+      {run:/minions} opens your minions. Buy a common minion of any job there for Drachma. Minions are never sold for real money, and neither are slots or upgrades.
+      Right click the top of a block with it to place it. It faces you and starts at once.
+  - question: What does each job do?
+    title: The jobs
+    text: |
+      <white>Farmer</white>: harvests grown wheat, carrots, potatoes, beetroot and nether wart and plants them again.
+      <white>Harvester</white>: cuts melons and pumpkins off their stems, and sugar cane, bamboo and cactus above the bottom piece.
+      <white>Lumberjack</white>: fells grown trees and plants a sapling where each stood. A log wall is never a tree: only logs with their own leaves count.
+      <white>Shepherd</white>: shears sheep, picks up eggs, feathers and wool, and breeds animals with wheat, seeds or carrots from the chest beside it.
+  - question: Where does the harvest go?
+    title: Storage and chests
+    text: |
+      Into a chest or barrel right beside the minion first, then into its own storage. Right click the minion and press Collect, standing next to it. A full minion stops working.
+      The star above its head says what it does: gold while it works, blue when there is nothing to do, orange when it is full.
+  - question: What do the tiers do?
+    title: Tiers
+    text: |
+      Every minion starts common and climbs the same ladder as fish and pets: common, uncommon, rare, epic, legendary, mythic. Each tier works faster, reaches further, holds more and makes up more time.
+      Upgrade on the minion's own page. A common minion works every 30 seconds within 2 blocks, a mythic one every 10 seconds within 5.
+  - question: Does it work while I am away?
+    title: Away
+    text: |
+      A minion works only while its chunk is loaded, and never keeps a chunk loaded. When somebody comes back, it makes up for the time it slept: as much as its plants or animals would have grown, at most a few hours depending on its tier.
+  - question: How many can I have?
+    title: Slots
+    text: |
+      Everybody has {setting:minions:slots} slots. Buy more in {run:/minions}, up to {setting:minions:most-slots}. Each costs more than the one before.
+      A minion only touches blocks its owner may break: one in your claim stays in your claim, one in the wild stays in the wild.
