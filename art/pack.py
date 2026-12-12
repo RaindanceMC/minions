@@ -90,7 +90,7 @@ write(f"assets/{NS}/models/item/badge.json",
 for rarity, colour in RARITIES.items():
     item(f"badge_{rarity}", "badge", colour)
 # an empty hand: the bone a carried item is shown on, with nothing in it
-write(f"assets/{NS}/models/item/empty.json", {"elements": []})
+write(f"assets/{NS}/models/item/empty.json", {"textures": {"particle": "minecraft:item/stick"}, "elements": []})  # the client warns without a particle
 item("empty", "empty")
 # the minion as an item: a flat icon of its head and hat, one per job
 from PIL import Image

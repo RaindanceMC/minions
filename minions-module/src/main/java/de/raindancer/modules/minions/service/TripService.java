@@ -71,7 +71,10 @@ public final class TripService implements IMinionsService {
             return;
         }
         Location home = BodyService.location(world, minion.spot(), minion.yaw());
-        TripRule.Trip trip = rule.plan(minion.spot(), work);
+        TripRule.Trip trip = rule.plan(minion.spot(), work, spot -> {
+            Block feet = world.getBlockAt(spot.x(), spot.y(), spot.z());
+            return feet.isPassable() && !feet.isLiquid();
+        });
         Spot target = work.target();
         float towards = TripRule.yaw(target.centreX() - minion.spot().centreX(), target.centreZ() - minion.spot().centreZ());
 

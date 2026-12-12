@@ -46,6 +46,20 @@ class MinionsPackTest {
     }
 
     @Test
+    @DisplayName("every model names a particle texture or a parent, or the client logs a missing texture")
+    void everyModelHasAParticle() throws java.io.IOException {
+        for (String file : MinionsPack.files()) {
+            if (!file.contains("/models/")) {
+                continue;
+            }
+            try (InputStream in = MinionsPack.class.getResourceAsStream(MinionsPack.ROOT + file)) {
+                String json = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                assertThat(json).as(file).containsAnyOf("\"particle\"", "\"parent\"");
+            }
+        }
+    }
+
+    @Test
     @DisplayName("the figure's skeleton is the one the art was cut for")
     void skeleton() {
         assertThat(MinionBody.model(Job.FARMER, Rarity.EPIC, "working").bones())

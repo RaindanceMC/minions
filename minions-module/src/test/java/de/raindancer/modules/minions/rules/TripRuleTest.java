@@ -37,6 +37,25 @@ class TripRuleTest {
     }
 
     @Test
+    @DisplayName("a fence on the way stops it in front of the fence, and it works from there")
+    void stopsAtAFence() {
+        Spot fence = at(2, 0);
+        TripRule.Trip trip = rule.plan(HOME, new Work.Shear(at(4, 0), UUID.randomUUID()), spot -> !spot.equals(fence));
+        TripRule.Leg there = trip.out().getLast();
+        assertThat(there.x()).isLessThan(2 - 0.3).isGreaterThan(1.0);
+        assertThat(trip.back().getLast().x()).isCloseTo(0.5, within(1e-6));
+        assertThat(trip.strokes()).isEqualTo(TripRule.strokes(new Work.Shear(at(4, 0), UUID.randomUUID())));
+    }
+
+    @Test
+    @DisplayName("blocked right in front of it, it does not step at all")
+    void blockedAtOnce() {
+        TripRule.Trip trip = rule.plan(HOME, new Work.Shear(at(4, 0), UUID.randomUUID()), spot -> !spot.equals(at(1, 0)));
+        assertThat(trip.out()).isEmpty();
+        assertThat(trip.back()).isEmpty();
+    }
+
+    @Test
     @DisplayName("a crop right beside it is worked without a step")
     void besideItNoWalk() {
         TripRule.Trip trip = rule.plan(HOME, new Work.Harvest(at(1, 0)));

@@ -1,3 +1,6 @@
 {
+ "textures": {
+  "particle": "minecraft:item/stick"
+ },
  "elements": []
 }
