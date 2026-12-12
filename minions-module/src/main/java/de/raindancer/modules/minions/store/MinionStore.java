@@ -31,6 +31,11 @@ public final class MinionStore {
         this.store = new YamlStore(folder.resolve("minions.yml"));
     }
 
+    /** Runs {@code listener} when somebody else writes the minions, an owner importing an edit; not on our own writes. */
+    public de.raindancer.core.platform.network.NetworkBus.Subscription onChange(Runnable listener) {
+        return store.onChange(listener);
+    }
+
     /** @param problems told about every entry that could not be read, which is then left out */
     public Contents read(Consumer<String> problems) {
         YamlConfiguration yaml = store.read();

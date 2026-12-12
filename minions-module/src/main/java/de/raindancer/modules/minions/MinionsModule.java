@@ -38,7 +38,7 @@ import java.util.List;
  */
 public final class MinionsModule implements FlexModule {
 
-    private static final ModuleInfo INFO = ModuleInfo.of("minions", "Minions", "0.2.0")
+    private static final ModuleInfo INFO = ModuleInfo.of("minions", "Minions", "0.3.0")
             .describedAs("Minions that farm real farms: crops, melons and cane, trees and animals")
             .by("Raindancer118");
 
@@ -47,6 +47,8 @@ public final class MinionsModule implements FlexModule {
 
     private MinionService minions;
     private BodyService bodies;
+    private WorkService work;
+    private LogChannel log;
     private ResourcePacks packs;
 
     @Override
@@ -56,7 +58,7 @@ public final class MinionsModule implements FlexModule {
 
     @Override
     public void enable(ModuleContext context) {
-        LogChannel log = context.log();
+        log = context.log();
         SettingsStore<MinionsSettings> settings = context.settings(MinionsSettings.class, MinionsSettings.DEFAULTS);
         Messages messages = context.core().messages();
         messages.defineFrom(MinionsModule.class.getResourceAsStream("messages.yml"),
@@ -67,10 +69,11 @@ public final class MinionsModule implements FlexModule {
         }
 
         PlacementRule placement = new PlacementRule();
-        minions = new MinionService(new MinionStore(context.dataFolder()), placement, log, settings.current());
+        MinionStore store = new MinionStore(context.dataFolder());
+        minions = new MinionService(store, placement, log, settings.current());
         minions.load(System.currentTimeMillis());
         bodies = new BodyService(context.plugin());
-        WorkService work = new WorkService(context.plugin(), minions, bodies, new TripService(context.plugin(), bodies),
+        work = new WorkService(context.plugin(), minions, bodies, new TripService(context.plugin(), bodies),
                 context.core().land(), placement, settings.current());
         MinionItems items = new MinionItems(context.core().items(), context.core().itemFactory());
         int defined = items.defineAll();
@@ -104,16 +107,14 @@ public final class MinionsModule implements FlexModule {
                 (player, id) -> new MinionMenu(services, player, id, null).open()));
         context.listener(new ChunkListener(minions, bodies));
 
-        for (Minion minion : minions.all()) {
-            World world = context.plugin().getServer().getWorld(minion.spot().world());
-            if (world != null && world.isChunkLoaded(minion.spot().x() >> 4, minion.spot().z() >> 4)) {
-                Scheduling.region(context.plugin(), BodyService.location(world, minion.spot(), 0), () -> {
-                    if (!bodies.shown(minion.id())) {
-                        bodies.show(minion, world);
-                    }
-                });
-            }
-        }
+        minions.all().forEach(minion -> showIfLoaded(context.plugin(), minion));
+        // An owner's edit of minions.yml (/documents import) is what is from then on; their bodies follow it.
+        // The store reads the database, which must not happen on a world's thread.
+        var edits = store.onChange(() -> Scheduling.async(context.plugin(), () -> {
+            MinionService.Reread reread = minions.reread();
+            Scheduling.global(context.plugin(), () -> shown(context.plugin(), reread));
+        }));
+        context.closeWith(edits::close);
         ScheduledTask clock = Scheduling.globalTimer(context.plugin(), 40L, 20L,
                 task -> work.tick(System.currentTimeMillis()));
         context.closeWith(clock::cancel);
@@ -123,6 +124,30 @@ public final class MinionsModule implements FlexModule {
 
         MinionsCommands.ready(services);
         log.info("Minions is up: {} placed.", minions.all().size());
+    }
+
+    /** Shows its body now if its chunk is loaded; otherwise the chunk listener does when it loads. */
+    /** After an edit of minions.yml: gone and moved minions leave their old spot, moved and new ones stand anew. */
+    private void shown(org.bukkit.plugin.Plugin plugin, MinionService.Reread reread) {
+        java.util.stream.Stream.concat(reread.gone().stream(), reread.moved().stream()).forEach(id -> {
+            work.forget(id);
+            bodies.where(id).ifPresent(at -> Scheduling.region(plugin, at, () -> bodies.hide(id)));
+        });
+        java.util.stream.Stream.concat(reread.moved().stream(), reread.added().stream())
+                .forEach(id -> minions.get(id).ifPresent(minion -> showIfLoaded(plugin, minion)));
+        log.info("minions.yml was edited: {} gone, {} moved, {} new.", reread.gone().size(),
+                reread.moved().size(), reread.added().size());
+    }
+
+    private void showIfLoaded(org.bukkit.plugin.Plugin plugin, Minion minion) {
+        World world = plugin.getServer().getWorld(minion.spot().world());
+        if (world != null && world.isChunkLoaded(minion.spot().x() >> 4, minion.spot().z() >> 4)) {
+            Scheduling.region(plugin, BodyService.location(world, minion.spot(), 0), () -> {
+                if (!bodies.shown(minion.id())) {
+                    bodies.show(minion, world);
+                }
+            });
+        }
     }
 
     @Override

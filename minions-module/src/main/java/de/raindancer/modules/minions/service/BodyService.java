@@ -128,6 +128,14 @@ public final class BodyService implements IMinionsService {
         }
     }
 
+    /** Loops {@code animation} from now on, in place of what it was doing. */
+    public void play(UUID minion, Animation animation) {
+        Figure figure = live(minion);
+        if (figure != null) {
+            figure.play(animation);
+        }
+    }
+
     /** One move on top of what it is doing: a stroke, a bend, putting something down. */
     public void act(UUID minion, Animation move) {
         Figure figure = live(minion);

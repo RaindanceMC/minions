@@ -60,6 +60,30 @@ public final class MinionService implements IMinionsService {
         bought.putAll(contents.boughtSlots());
     }
 
+    /** What reading the store again changed: minions gone from it, standing somewhere else now, or new in it. */
+    public record Reread(List<UUID> gone, List<UUID> moved, List<UUID> added) {
+    }
+
+    /**
+     * Reads the store again after somebody else wrote it, an owner's {@code /documents import}: what it says now is
+     * what is. A save pending from before is dropped, it would undo the edit.
+     */
+    public synchronized Reread reread() {
+        MinionStore.Contents contents = store.read(problem -> log.warn("A minion could not be read: {}", problem));
+        Map<UUID, Minion> before = Map.copyOf(minions);
+        minions.clear();
+        chunks.clear();
+        contents.minions().forEach(this::add);
+        bought.clear();
+        bought.putAll(contents.boughtSlots());
+        changed = false;
+        List<UUID> gone = before.keySet().stream().filter(id -> !minions.containsKey(id)).toList();
+        List<UUID> moved = minions.values().stream().filter(now -> before.containsKey(now.id())
+                && !before.get(now.id()).spot().equals(now.spot())).map(Minion::id).toList();
+        List<UUID> added = minions.keySet().stream().filter(id -> !before.containsKey(id)).toList();
+        return new Reread(gone, moved, added);
+    }
+
     /** Writes everything out when something changed since the last write. Safe to call from any thread. */
     public synchronized void saveIfChanged() {
         if (!changed) {

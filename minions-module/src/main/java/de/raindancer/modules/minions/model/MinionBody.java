@@ -107,6 +107,33 @@ public final class MinionBody {
 
     public static final List<Animation> GESTURES = List.of(SCRATCH, LEAN, LOOK_AROUND);
 
+    /**
+     * Nowhere left to put its harvest: head hung, the harvest hugged to its belly, shoulders slumped; halfway round
+     * a sigh lifts it and lets it sink again.
+     */
+    public static final Animation SULK = Animation.looping(List.of(
+            new Animation.Keyframe(0, sulking(0f)),
+            new Animation.Keyframe(26, sulking(0f)),
+            new Animation.Keyframe(34, sulking(1f)),
+            new Animation.Keyframe(46, sulking(0f))), 60);
+
+    /** Sulking now and then: one foot stamped down, a shake of the head. */
+    public static final Animation STOMP = Animation.once(List.of(
+            new Animation.Keyframe(0, Pose.REST),
+            new Animation.Keyframe(5, Pose.REST.with("leg_r", BonePose.rotated(-35, 0, 0))
+                    .with("head", BonePose.rotated(0, 12, 0))),
+            new Animation.Keyframe(8, Pose.REST.with("body", BonePose.moved(0, -0.4f, 0))
+                    .with("head", BonePose.rotated(0, -12, 0))),
+            new Animation.Keyframe(16, Pose.REST)));
+
+    private static Pose sulking(float sigh) {
+        return Pose.REST
+                .with("head", BonePose.rotated(26 - 8 * sigh, 0, 0))
+                .with("body", new BonePose(new org.joml.Vector3f(5 - 3 * sigh, 0, 0),
+                        new org.joml.Vector3f(0, 0.5f * sigh, 0)))
+                .with("arm_r", BonePose.rotated(-38, 0, 14)).with("arm_l", BonePose.rotated(-38, 0, -14));
+    }
+
     /** How far the head turns to follow someone, before the rest of it would have to turn. */
     public static final float MOST_HEAD_TURN = 70f;
     public static final float MOST_HEAD_TILT = 35f;

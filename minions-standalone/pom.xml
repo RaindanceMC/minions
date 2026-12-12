@@ -24,7 +24,7 @@
         <!-- The name the server sees, and the name of its data folder. -->
         <plugin.name>RainsMinions</plugin.name>
         <!-- 0.1.0: the first release. 0.1.1: the log names the next reset in German time. -->
-        <plugin.version>0.2.0</plugin.version>
+        <plugin.version>0.3.0</plugin.version>
     </properties>
 
     <dependencies>

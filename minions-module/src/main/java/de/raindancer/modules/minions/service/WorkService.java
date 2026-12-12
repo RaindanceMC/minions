@@ -114,7 +114,13 @@ public final class WorkService implements IMinionsService {
             Location home = BodyService.location(world, minion.spot(), 0);
             if (now < due.getOrDefault(minion.id(), 0L)) {
                 boolean gesture = ThreadLocalRandom.current().nextInt(GESTURE_ODDS) == 0;
-                Scheduling.region(plugin, home, () -> bodies.idle(minion.id(), gesture));
+                Scheduling.region(plugin, home, () -> {
+                    if (trips.sulking(minion.id())) {
+                        trips.sulkTick(minion.id(), world, gesture);
+                    } else {
+                        bodies.idle(minion.id(), gesture);
+                    }
+                });
                 continue;
             }
             due.put(minion.id(), now + minion.stats().intervalSeconds() * 1000L);
@@ -142,6 +148,14 @@ public final class WorkService implements IMinionsService {
         if (minion.full()) {
             bodies.star(id, BodyService.FULL);
             minions.change(id, m -> m.withLastWorked(now));
+            trips.sulk(minion, world, minion.stored().keySet().stream().filter(kind -> !isSeed(kind)).findFirst()
+                    .orElse(null));
+            return;
+        }
+        if (trips.sulking(id)) {
+            // Emptied while it sulked: home first, back to work on its next turn.
+            bodies.star(id, BodyService.IDLE);
+            trips.unsulk(minion, world, chestSide(minion, world));
             return;
         }
         Optional<Work> next = minion.job() == Job.SHEPHERD ? shepherdWork(minion, world)
