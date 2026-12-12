@@ -58,6 +58,11 @@ public final class MinionsPack {
         return NAMESPACE + ":badge_" + tier.id();
     }
 
+    /** Nothing: what the hand shows while it carries nothing. */
+    public static String emptyModel() {
+        return NAMESPACE + ":empty";
+    }
+
     /** {@code working}, {@code hungry} for nothing to do, {@code full}. */
     public static String starModel(String state) {
         return NAMESPACE + ":star_" + state;

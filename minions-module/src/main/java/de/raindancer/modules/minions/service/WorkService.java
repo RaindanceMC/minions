@@ -19,7 +19,6 @@ import de.raindancer.modules.minions.rules.WorkRule;
 import de.raindancer.modules.minions.util.WorldField;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -58,12 +57,15 @@ public final class WorkService implements IMinionsService {
     private static final Map<Material, Material> REPLANT = Map.of(Material.WHEAT, Material.WHEAT_SEEDS,
             Material.CARROTS, Material.CARROT, Material.POTATOES, Material.POTATO,
             Material.BEETROOTS, Material.BEETROOT_SEEDS, Material.NETHER_WART, Material.NETHER_WART);
+    /** One in this many idle seconds it scratches its head, leans on its tool or looks about. */
+    private static final int GESTURE_ODDS = 14;
     private static final List<BlockFace> BESIDE = List.of(BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH,
             BlockFace.WEST, BlockFace.DOWN);
 
     private final Plugin plugin;
     private final MinionService minions;
     private final BodyService bodies;
+    private final TripService trips;
     private final Land land;
     private final WorkRule work = new WorkRule();
     private final ShepherdRule shepherd = new ShepherdRule();
@@ -74,11 +76,12 @@ public final class WorkService implements IMinionsService {
     private volatile MinionsSettings settings;
     private volatile boolean paused;
 
-    public WorkService(Plugin plugin, MinionService minions, BodyService bodies, Land land, PlacementRule placement,
-                       MinionsSettings settings) {
+    public WorkService(Plugin plugin, MinionService minions, BodyService bodies, TripService trips, Land land,
+                       PlacementRule placement, MinionsSettings settings) {
         this.plugin = plugin;
         this.minions = minions;
         this.bodies = bodies;
+        this.trips = trips;
         this.land = land;
         this.placement = placement;
         this.settings = settings;
@@ -101,20 +104,27 @@ public final class WorkService implements IMinionsService {
             minions.all().forEach(minion -> minions.change(minion.id(), m -> m.withLastWorked(now)));
         }
         for (Minion minion : minions.all()) {
-            if (now < due.getOrDefault(minion.id(), 0L) || !bodies.standing(minion.id())) {
+            if (!bodies.standing(minion.id()) || trips.busy(minion.id())) {
                 continue;
             }
             World world = plugin.getServer().getWorld(minion.spot().world());
             if (world == null) {
                 continue;
             }
+            Location home = BodyService.location(world, minion.spot(), 0);
+            if (now < due.getOrDefault(minion.id(), 0L)) {
+                boolean gesture = ThreadLocalRandom.current().nextInt(GESTURE_ODDS) == 0;
+                Scheduling.region(plugin, home, () -> bodies.idle(minion.id(), gesture));
+                continue;
+            }
             due.put(minion.id(), now + minion.stats().intervalSeconds() * 1000L);
-            Scheduling.region(plugin, BodyService.location(world, minion.spot(), 0), () -> work(minion.id(), now));
+            Scheduling.region(plugin, home, () -> work(minion.id(), now));
         }
     }
 
     public void forget(UUID minion) {
         due.remove(minion);
+        trips.forget(minion);
     }
 
     private void work(UUID id, long now) {
@@ -141,10 +151,25 @@ public final class WorkService implements IMinionsService {
             minions.change(id, m -> m.withLastWorked(now));
             return;
         }
-        Map<Material, Integer> got = perform(next.get(), world, minion);
-        Minion after = keep(minion, world, got, now);
-        bodies.work(id, next.get().target());
-        bodies.star(id, after != null && after.full() ? BodyService.FULL : BodyService.WORKING);
+        Work job = next.get();
+        bodies.star(id, BodyService.WORKING);
+        trips.start(minion, world, job, chestSide(minion, world), () -> {
+            Minion now2 = minions.get(id).orElse(null);
+            if (now2 == null) {
+                return Optional.empty();
+            }
+            Map<Material, Integer> got = perform(job, world, now2);
+            Minion after = keep(now2, world, got, System.currentTimeMillis());
+            bodies.star(id, after != null && after.full() ? BodyService.FULL : BodyService.WORKING);
+            return got.keySet().stream().filter(kind -> !isSeed(kind)).findFirst()
+                    .or(() -> got.keySet().stream().findFirst());
+        });
+    }
+
+    /** What it shows in its hands: the crop, not the seeds that came with it. */
+    private static boolean isSeed(Material kind) {
+        return REPLANT.containsValue(kind) && kind != Material.CARROT && kind != Material.POTATO
+                && kind != Material.NETHER_WART;
     }
 
     /** Puts what it got into the chest beside it, then into its storage; anything that fits neither drops. */
@@ -189,9 +214,15 @@ public final class WorkService implements IMinionsService {
 
     private Optional<Inventory> chest(Minion minion, World world) {
         Block at = world.getBlockAt(minion.spot().x(), minion.spot().y(), minion.spot().z());
+        return chestSide(minion, world).map(face -> ((Container) at.getRelative(face).getState(false)).getInventory());
+    }
+
+    /** Which side of its spot its chest or barrel is on: beside it first, then under it. */
+    private Optional<BlockFace> chestSide(Minion minion, World world) {
+        Block at = world.getBlockAt(minion.spot().x(), minion.spot().y(), minion.spot().z());
         for (BlockFace face : BESIDE) {
-            if (at.getRelative(face).getState(false) instanceof Container container) {
-                return Optional.of(container.getInventory());
+            if (at.getRelative(face).getState(false) instanceof Container) {
+                return Optional.of(face);
             }
         }
         return Optional.empty();
@@ -210,6 +241,10 @@ public final class WorkService implements IMinionsService {
         switch (job) {
             case Work.Harvest harvest -> {
                 Block block = block(world, harvest.target());
+                if (!(block.getBlockData() instanceof Ageable ripe) || ripe.getAge() < ripe.getMaximumAge()) {
+                    // Someone harvested it while the minion walked over.
+                    return got;
+                }
                 Material crop = block.getType();
                 block.getDrops(new ItemStack(Material.IRON_HOE)).forEach(drop -> add(got, drop));
                 Material seed = REPLANT.get(crop);
@@ -220,19 +255,23 @@ public final class WorkService implements IMinionsService {
                     young.setAge(0);
                     block.setBlockData(young, false);
                 }
-                world.playSound(block.getLocation(), Sound.BLOCK_CROP_BREAK, 0.6f, 1.1f);
             }
             case Work.Cut cut -> {
                 for (Spot piece : cut.pieces()) {
                     Block block = block(world, piece);
+                    if (block.getType().isAir() || block.isLiquid()) {
+                        continue;
+                    }
                     block.getDrops().forEach(drop -> add(got, drop));
                     block.setType(Material.AIR);
                 }
-                world.playSound(block(world, cut.target()).getLocation(), Sound.BLOCK_WOOD_BREAK, 0.6f, 1.2f);
             }
             case Work.Fell fell -> {
                 for (Spot log : fell.logs()) {
                     Block block = block(world, log);
+                    if (!WorkRule.isLog(block.getType())) {
+                        continue;
+                    }
                     block.getDrops().forEach(drop -> add(got, drop));
                     block.setType(Material.AIR);
                 }
@@ -242,14 +281,12 @@ public final class WorkService implements IMinionsService {
                         ground.setType(fell.sapling());
                     }
                 }
-                world.playSound(block(world, fell.target()).getLocation(), Sound.BLOCK_WOOD_BREAK, 0.8f, 0.8f);
             }
             case Work.Shear shear -> {
                 if (world.getEntity(shear.animal()) instanceof Sheep sheep && sheep.readyToBeSheared()) {
                     sheep.setSheared(true);
                     Material wool = Material.matchMaterial(sheep.getColor().name() + "_WOOL");
                     got.put(wool == null ? Material.WHITE_WOOL : wool, 1 + ThreadLocalRandom.current().nextInt(3));
-                    world.playSound(sheep.getLocation(), Sound.ENTITY_SHEEP_SHEAR, 0.7f, 1f);
                 }
             }
             case Work.Breed breed -> {

@@ -4,6 +4,7 @@ assets/rainsminions/items/badge_legendary.json
 assets/rainsminions/items/badge_mythic.json
 assets/rainsminions/items/badge_rare.json
 assets/rainsminions/items/badge_uncommon.json
+assets/rainsminions/items/empty.json
 assets/rainsminions/items/farmer_arm_l.json
 assets/rainsminions/items/farmer_arm_r.json
 assets/rainsminions/items/farmer_body.json
@@ -36,6 +37,7 @@ assets/rainsminions/items/star_full.json
 assets/rainsminions/items/star_hungry.json
 assets/rainsminions/items/star_working.json
 assets/rainsminions/models/item/badge.json
+assets/rainsminions/models/item/empty.json
 assets/rainsminions/models/item/farmer_arm_l.json
 assets/rainsminions/models/item/farmer_arm_r.json
 assets/rainsminions/models/item/farmer_body.json

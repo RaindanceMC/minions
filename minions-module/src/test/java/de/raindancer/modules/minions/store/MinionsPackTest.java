@@ -34,6 +34,7 @@ class MinionsPackTest {
         for (String star : List.of("working", "hungry", "full")) {
             wanted.add(definition(MinionsPack.starModel(star)));
         }
+        wanted.add(definition(MinionsPack.emptyModel()));
         assertThat(MinionsPack.files()).containsAll(wanted);
         for (String file : MinionsPack.files()) {
             try (InputStream in = MinionsPack.class.getResourceAsStream(MinionsPack.ROOT + file)) {
@@ -49,6 +50,6 @@ class MinionsPackTest {
     void skeleton() {
         assertThat(MinionBody.model(Job.FARMER, Rarity.EPIC, "working").bones())
                 .extracting(bone -> bone.name())
-                .containsExactly("body", "leg_r", "leg_l", "arm_r", "arm_l", "head", "star", "badge");
+                .containsExactly("body", "leg_r", "leg_l", "arm_r", "arm_l", "head", "star", "held", "badge");
     }
 }

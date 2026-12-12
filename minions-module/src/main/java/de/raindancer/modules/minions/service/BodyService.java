@@ -1,5 +1,6 @@
 package de.raindancer.modules.minions.service;
 
+import de.raindancer.core.world.figure.Animation;
 import de.raindancer.core.world.figure.Figure;
 import de.raindancer.core.world.safety.Spot;
 import de.raindancer.modules.minions.MinionsSettings;
@@ -7,12 +8,15 @@ import de.raindancer.modules.minions.model.Minion;
 import de.raindancer.modules.minions.model.MinionBody;
 import de.raindancer.modules.minions.store.MinionsPack;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -34,6 +38,8 @@ public final class BodyService implements IMinionsService {
     private final NamespacedKey tag;
     private final Map<UUID, Figure> figures = new ConcurrentHashMap<>();
     private final Map<UUID, String> stars = new ConcurrentHashMap<>();
+    /** How far off it notices a player and turns its head to them. */
+    private static final double LOOK_RANGE = 8;
 
     public BodyService(Plugin plugin) {
         this.plugin = plugin;
@@ -90,20 +96,102 @@ public final class BodyService implements IMinionsService {
         return figure != null && figure.alive();
     }
 
-    /** Turns to where it works and swings its tool. */
-    public void work(UUID minion, Spot target) {
-        Figure figure = figures.get(minion);
-        if (figure == null || !figure.alive()) {
+    /** Walks one leg of a trip, its arms out if it carries something. */
+    public void walk(UUID minion, double x, double z, float yaw, int ticks, boolean carrying) {
+        Figure figure = live(minion);
+        if (figure == null) {
+            return;
+        }
+        Location to = figure.location();
+        to.setX(x);
+        to.setZ(z);
+        to.setYaw(yaw);
+        figure.play(carrying ? MinionBody.CARRY_WALK : MinionBody.WALK);
+        figure.moveTo(to, ticks);
+    }
+
+    /** Stands still where it is, breathing, its arms out if it carries something. */
+    public void stand(UUID minion, boolean carrying) {
+        Figure figure = live(minion);
+        if (figure != null) {
+            figure.play(carrying ? MinionBody.CARRY : MinionBody.IDLE);
+        }
+    }
+
+    /** Turns on the spot to {@code yaw}. */
+    public void face(UUID minion, float yaw, int ticks) {
+        Figure figure = live(minion);
+        if (figure != null && Float.compare(figure.location().getYaw(), yaw) != 0) {
+            Location turned = figure.location();
+            turned.setYaw(yaw);
+            figure.moveTo(turned, ticks);
+        }
+    }
+
+    /** One move on top of what it is doing: a stroke, a bend, putting something down. */
+    public void act(UUID minion, Animation move) {
+        Figure figure = live(minion);
+        if (figure != null) {
+            figure.act(move);
+        }
+    }
+
+    /** Shows {@code item} held in front of it; {@code null} for empty hands. */
+    public void hold(UUID minion, Material item) {
+        Figure figure = live(minion);
+        if (figure == null) {
+            return;
+        }
+        if (item == null || item.isAir()) {
+            figure.undress(MinionBody.HELD);
+        } else {
+            figure.dress(MinionBody.HELD, item.getKey().toString());
+        }
+    }
+
+    /** Where it stands now, which on a trip is not its spot. */
+    public Optional<Location> where(UUID minion) {
+        Figure figure = live(minion);
+        return figure == null ? Optional.empty() : Optional.of(figure.location());
+    }
+
+    /**
+     * Idle with nothing to do: follows the nearest player in sight with its head, and now and then scratches its
+     * head, leans on its tool or looks about. {@code gesture} is the dice for that, so the caller decides how often.
+     */
+    public void idle(UUID minion, boolean gesture) {
+        Figure figure = live(minion);
+        if (figure == null || figure.acting()) {
             return;
         }
         Location at = figure.location();
-        double dx = target.centreX() - at.getX();
-        double dz = target.centreZ() - at.getZ();
-        if (dx * dx + dz * dz > 0.01) {
-            at.setYaw((float) Math.toDegrees(Math.atan2(-dx, dz)));
-            figure.moveTo(at, 4);
+        Location eye = at.clone().add(0, MinionBody.HEIGHT * 0.8, 0);
+        Player nearest = null;
+        double best = LOOK_RANGE * LOOK_RANGE;
+        for (Player player : at.getNearbyPlayers(LOOK_RANGE)) {
+            double d = player.getEyeLocation().distanceSquared(eye);
+            if (d < best && !player.isInvisible()) {
+                best = d;
+                nearest = player;
+            }
         }
-        figure.act(MinionBody.SWING);
+        if (nearest == null) {
+            figure.play(MinionBody.IDLE);
+        } else {
+            org.bukkit.util.Vector to = nearest.getEyeLocation().toVector().subtract(eye.toVector());
+            float yaw = (float) Math.toDegrees(Math.atan2(-to.getX(), to.getZ()));
+            float pitch = (float) -Math.toDegrees(Math.atan2(to.getY(), Math.hypot(to.getX(), to.getZ())));
+            figure.play(MinionBody.idleLooking(at.getYaw(), yaw, pitch));
+        }
+        if (gesture) {
+            List<Animation> moves = MinionBody.GESTURES;
+            figure.act(moves.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(moves.size())));
+        }
+    }
+
+    private Figure live(UUID minion) {
+        Figure figure = figures.get(minion);
+        return figure != null && figure.alive() ? figure : null;
     }
 
     /** {@link #WORKING}, {@link #IDLE} or {@link #FULL}: the star above its head. */

@@ -20,6 +20,7 @@ import de.raindancer.modules.minions.screen.MinionMenu;
 import de.raindancer.modules.minions.service.BodyService;
 import de.raindancer.modules.minions.service.MinionItems;
 import de.raindancer.modules.minions.service.MinionService;
+import de.raindancer.modules.minions.service.TripService;
 import de.raindancer.modules.minions.service.TendService;
 import de.raindancer.modules.minions.service.WorkService;
 import de.raindancer.modules.minions.store.MinionStore;
@@ -37,7 +38,7 @@ import java.util.List;
  */
 public final class MinionsModule implements FlexModule {
 
-    private static final ModuleInfo INFO = ModuleInfo.of("minions", "Minions", "0.1.0")
+    private static final ModuleInfo INFO = ModuleInfo.of("minions", "Minions", "0.2.0")
             .describedAs("Minions that farm real farms: crops, melons and cane, trees and animals")
             .by("Raindancer118");
 
@@ -69,8 +70,8 @@ public final class MinionsModule implements FlexModule {
         minions = new MinionService(new MinionStore(context.dataFolder()), placement, log, settings.current());
         minions.load(System.currentTimeMillis());
         bodies = new BodyService(context.plugin());
-        WorkService work = new WorkService(context.plugin(), minions, bodies, context.core().land(), placement,
-                settings.current());
+        WorkService work = new WorkService(context.plugin(), minions, bodies, new TripService(context.plugin(), bodies),
+                context.core().land(), placement, settings.current());
         MinionItems items = new MinionItems(context.core().items(), context.core().itemFactory());
         int defined = items.defineAll();
         if (defined > 0) {
